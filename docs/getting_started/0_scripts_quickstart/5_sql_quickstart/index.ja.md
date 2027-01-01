@@ -1016,7 +1016,7 @@ def main(mysql_credentials: mysql, query: str) -> str:
 スクリプトは書き換えられないもので、配備のたびに hash が付きます。上書きされることはなく、パスで指すというのは、そのパスに最後に配備された hash を指すという意味です。
 
 <div className="grid grid-cols-2 gap-6 mb-4">
-	- [版の管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、hash で指される親のスクリプトを持てる。
+	- [バージョン管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、hash で指される親のスクリプトを持てる。
 </div>
 
 スクリプトごとに、署名から推測した JSON schema をもとに UI が自動生成されます。単体で細かく調整することも、[アプリの作成画面](../../7_apps_quickstart/index.mdx)で作り込んだ UI に埋め込むこともできます。

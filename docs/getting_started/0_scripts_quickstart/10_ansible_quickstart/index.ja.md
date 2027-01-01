@@ -616,7 +616,7 @@ UI はスクリプトの main 関数の署名から作られますが、ここ�
 
 これで完成です。ここからは、このスクリプトを使う人の側を見てみましょう。[配備（Deploy）](../../../core_concepts/0_draft_and_deploy/index.mdx)ボタンを押してスクリプトを読み込みます。先ほど決めた入力フォームが出るはずです。
 
-Windmill のスクリプトには[版](../../../core_concepts/34_versioning/index.mdx#script-versioning)があり、版ごとに hash で一意に定まります。
+Windmill のスクリプトには[バージョン](../../../core_concepts/34_versioning/index.mdx#script-versioning)があり、バージョンごとに hash で一意に定まります。
 
 入力欄を埋めて「実行（Run）」を押してください。実行の画面と log が見られます。すべての実行は左側の [Runs](../../../core_concepts/5_monitor_past_and_future_runs/index.mdx) のメニューからも見られます。
 
@@ -643,7 +643,7 @@ Python の依存は既定ですべてディスクに取っておかれます。�
 スクリプトは書き換えられないもので、配備のたびに hash が付きます。上書きされることはなく、パスで指すというのは、そのパスに最後に配備された hash を指すという意味です。
 
 <div className="grid grid-cols-2 gap-6 mb-4">
-	- [版の管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、hash で指される親のスクリプトを持てる。
+	- [バージョン管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、hash で指される親のスクリプトを持てる。
 </div>
 
 スクリプトごとに、署名から推測した JSON schema をもとに UI が自動生成されます。単体で細かく調整することも、[アプリの作成画面](../../7_apps_quickstart/index.mdx)で作り込んだ UI に埋め込むこともできます。

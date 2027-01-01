@@ -44,7 +44,7 @@ slug: '/getting_started/scripts_quickstart/python'
 
 コードリポジトリに保存すると、この 2 つは `<path>.py` と `<path>.script.yaml` に分かれて置かれます。
 
-[依存関係](../../../advanced/15_dependencies_in_python/index.mdx)は Windmill が自動で扱います。Python のスクリプトでライブラリを import すると、保存時に Windmill が最上位の import を読み取り、依存関係の一覧を自動で作ります。自動導入で見るのは**最上位の import だけ**です。そのうえで依存解決の job を起こし、PyPI のパッケージを lockfile に結び付けます。これにより、同じ版のスクリプトは常に同じ版の依存関係で実行されます。
+[依存関係](../../../advanced/15_dependencies_in_python/index.mdx)は Windmill が自動で扱います。Python のスクリプトでライブラリを import すると、保存時に Windmill が最上位の import を読み取り、依存関係の一覧を自動で作ります。自動導入で見るのは**最上位の import だけ**です。そのうえで依存解決の job を起こし、PyPI のパッケージを lockfile に結び付けます。これにより、同じバージョンのスクリプトは常に同じバージョンの依存関係で実行されます。
 
 Windmill で Python で組んだスクリプトの簡単な例が[こちら](https://hub.windmill.dev/scripts/%22%22/1530/do-sentiment-analysis-with-nltk-%22%22)にあります。
 
@@ -257,7 +257,7 @@ UI はスクリプトの `main` 関数の署名から作られますが、ここ
 
 これで完成です。次は、このスクリプトを使う人の側を見てみましょう。[配備（Deploy）](../../../core_concepts/0_draft_and_deploy/index.mdx)ボタンを押して読み込みます。さきほど定義した入力欄が出ます。
 
-Windmill のスクリプトは[版管理されて](../../../core_concepts/34_versioning/index.mdx#script-versioning)おり、各版はハッシュで一意に識別されます。
+Windmill のスクリプトは[バージョン管理されて](../../../core_concepts/34_versioning/index.mdx#script-versioning)おり、各バージョンはハッシュで一意に識別されます。
 
 入力欄を埋めて「実行（Run）」を押します。実行の様子とログが出ます。すべての実行は左側の[実行履歴](../../../core_concepts/5_monitor_past_and_future_runs/index.mdx)メニューからも見られます。
 
@@ -269,9 +269,9 @@ Windmill のスクリプトは[版管理されて](../../../core_concepts/34_ver
 	- [トリガー](../../../triggers/index.mdx) —— スクリプトとフローを、必要なとき・スケジュール・外部の出来事で起こす。
 </div>
 
-## Python の版を選ぶ
+## Python のバージョンを選ぶ
 
-スクリプトごとに使う Python の版を、次の注釈で指定できます: py310、py311、py312、py313。
+スクリプトごとに使う Python のバージョンを、次の注釈で指定できます: py310、py311、py312、py313。
 
 ```python
 # py312
@@ -283,9 +283,9 @@ def main():
 	return foo
 ```
 
-### 版の指定子
+### バージョンの指定子
 
-短い書き方に加えて、より細かい指定子で正確な版の条件を書けます。
+短い書き方に加えて、より細かい指定子で正確なバージョンの条件を書けます。
 
 ```python
 # py: >=3.12
@@ -308,7 +308,7 @@ def main():
     return "Hello from Python 3.11 to 3.13"
 ```
 
-これらの指定子は [PEP 440](https://peps.python.org/pep-0440/) の記法で、単純な注釈より細かく版を制御できます。特定の Python の機能に頼るときや、ある版の既知の不具合を避けたいときに役立ちます。
+これらの指定子は [PEP 440](https://peps.python.org/pep-0440/) の記法で、単純な注釈より細かくバージョンを制御できます。特定の Python の機能に頼るときや、あるバージョンの既知の不具合を避けたいときに役立ちます。
 
 <video
 	className="border-2 rounded-lg object-cover w-full h-full dark:border-gray-800"
@@ -317,7 +317,7 @@ def main():
 />
 <br/>
 
-これとは別に、[環境変数](../../../core_concepts/47_environment_variables/index.mdx) `INSTANCE_PYTHON_VERSION` を上記のいずれかに設定して全体の版を決めることも、空にして「最新の安定版」を使うこともできます。空のままなら「最新の安定版」を引き継ぎ、それが何かは Windmill 側で決まります。
+これとは別に、[環境変数](../../../core_concepts/47_environment_variables/index.mdx) `INSTANCE_PYTHON_VERSION` を上記のいずれかに設定して全体のバージョンを決めることも、空にして「最新の安定版」を使うこともできます。空のままなら「最新の安定版」を引き継ぎ、それが何かは Windmill 側で決まります。
 
 <video
 	className="border-2 rounded-lg object-cover w-full h-full dark:border-gray-800"
@@ -326,13 +326,13 @@ def main():
 />
 <br/>
 
-新しく配備するスクリプトでは、注釈またはインスタンスの版が lockfile に記録され、以後の実行はすべてその版に従います。
+新しく配備するスクリプトでは、注釈またはインスタンスのバージョンが lockfile に記録され、以後の実行はすべてそのバージョンに従います。
 
-既に配備されていて lockfile に版が書かれていないスクリプトでは、インスタンスの版を変えても、既定で Python 3.11 が使われます。
+既に配備されていて lockfile にバージョンが書かれていないスクリプトでは、インスタンスのバージョンを変えても、既定で Python 3.11 が使われます。
 
-テスト実行や配備のとき、他のスクリプトを import していれば、Windmill はそのすべてを探して注釈された版を見つけ、それを最終的な版とします。見つからなければインスタンスの版が使われます。
+テスト実行や配備のとき、他のスクリプトを import していれば、Windmill はそのすべてを探して注釈されたバージョンを見つけ、それを最終的なバージョンとします。見つからなければインスタンスのバージョンが使われます。
 
-[Enterprise 版](/pricing)（EE）のお客様の場合、[S3 のキャッシュ](../../../core_concepts/38_object_storage_in_windmill/index.mdx#instance-object-storage-distributed-cache-for-python-rust-go)の tarball は Python の版ごとに分けて整理されます。
+[Enterprise 版](/pricing)（EE）のお客様の場合、[S3 のキャッシュ](../../../core_concepts/38_object_storage_in_windmill/index.mdx#instance-object-storage-distributed-cache-for-python-rust-go)の tarball は Python のバージョンごとに分けて整理されます。
 
 ## キャッシュ
 
@@ -351,7 +351,7 @@ Python の依存関係は既定でディスクにキャッシュされます。�
 スクリプトは不変で、配備するたびにハッシュが付きます。上書きされることはなく、パスでスクリプトを指すことは、そのパスに最後に配備されたハッシュを指すことを意味します。
 
 <div className="grid grid-cols-2 gap-6 mb-4">
-	- [版管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、ハッシュで指される親のスクリプトを持ちうる。
+	- [バージョン管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、ハッシュで指される親のスクリプトを持ちうる。
 </div>
 
 各スクリプトには、署名から推論された JSON schema をもとに UI が自動生成されます。それは単体でも調整できますし、[アプリビルダー](../../7_apps_quickstart/index.mdx)で作り込んだ UI に埋め込むこともできます。

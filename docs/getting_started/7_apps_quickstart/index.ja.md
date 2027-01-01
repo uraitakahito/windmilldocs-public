@@ -172,7 +172,7 @@ Windmill のアプリエディタの真価は、スクリプトとワークフ�
 
 ### そのあとは
 
-編集している間、アプリは[下書き](../../core_concepts/0_draft_and_deploy/index.mdx#draft)として自動的に保存されます。準備ができたら、はっきりした名前を付けて今の版を[配備](../../core_concepts/0_draft_and_deploy/index.mdx#deployed-version)し、使えるようにします。以後の変更は[差分の表示](../../apps/0_toolbar.mdx#diff)で確認でき、戻すこともできます。
+編集している間、アプリは[下書き](../../core_concepts/0_draft_and_deploy/index.mdx#draft)として自動的に保存されます。準備ができたら、はっきりした名前を付けて今のバージョンを[配備](../../core_concepts/0_draft_and_deploy/index.mdx#deployed-version)し、使えるようにします。以後の変更は[差分の表示](../../apps/0_toolbar.mdx#diff)で確認でき、戻すこともできます。
 
 保存すればもう使えます。`公開（Publish）` することも、`Hub に公開` することもできますし、`⋮` タブから JSON か Hub 向けの JSON として書き出せます。
 

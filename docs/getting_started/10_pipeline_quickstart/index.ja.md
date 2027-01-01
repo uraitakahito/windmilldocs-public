@@ -11,7 +11,7 @@ description: Windmill で最初のパイプラインを組むには。DuckLake �
 パイプラインは alpha です。開発中のため入口はあえて目立たない場所に置いてあり、この手引きで説明する注釈の書き方と挙動も、まだ変わりうるものです。感想を [Discord](https://discord.com/invite/V7PM2YHsPB) か [GitHub](https://github.com/windmill-labs/windmill) でぜひ聞かせてください。
 :::
 
-この手引きでは、最初の[パイプライン](../../core_concepts/63_pipelines/index.mdx)を組みます。フォルダに入れたスクリプトの束が、読み書きするデータによって自動的につながる —— 手で並べる必要はありません。ここでは勧められている [DuckDB](../../integrations/duckdb.md) ＋ [DuckLake](../../core_concepts/11_persistent_storage/ducklake.mdx) の道筋を使い、各段がテーブルを書き出す形にします（これが、書き込みを冪等かつ版付きで、試験できるものにします）。所要は 5 分ほどです。
+この手引きでは、最初の[パイプライン](../../core_concepts/63_pipelines/index.mdx)を組みます。フォルダに入れたスクリプトの束が、読み書きするデータによって自動的につながる —— 手で並べる必要はありません。ここでは勧められている [DuckDB](../../integrations/duckdb.md) ＋ [DuckLake](../../core_concepts/11_persistent_storage/ducklake.mdx) の道筋を使い、各段がテーブルを書き出す形にします（これが、書き込みを冪等かつバージョン付きで、試験できるものにします）。所要は 5 分ほどです。
 
 とはいえ DuckLake は必須ではありません。パイプラインは、やり取りする素の[資産](../../core_concepts/52_assets/index.mdx) —— S3 のオブジェクト、リソース、データのテーブル、ボリューム —— を通じて、どの言語のスクリプト（Python・TypeScript など）でもつなげます。`-- on` の考え方は同じで、書き出しは要りません。その道筋は[入力と出力](../../core_concepts/63_pipelines/index.mdx#inputs-and-outputs-assets)を参照してください。ここで DuckLake を使うのは、それが最も強力な既定だからです。
 
@@ -85,7 +85,7 @@ GROUP BY kind;
 
 <div className="grid grid-cols-2 gap-6 mb-4">
 	- [パイプライン](https://www.windmill.dev/docs/core_concepts/pipelines) —— 全体の参照: 注釈と選択肢を例つきで（materialize・区画・結合・データの試験・抑制）。
-	- [DuckLake](https://www.windmill.dev/docs/core_concepts/persistent_storage/ducklake) —— パイプラインの各段が書き出す、管理されたレイクハウスのテーブル。S3 上のカタログ・版管理・ACID なトランザクション。
+	- [DuckLake](https://www.windmill.dev/docs/core_concepts/persistent_storage/ducklake) —— パイプラインの各段が書き出す、管理されたレイクハウスのテーブル。S3 上のカタログ・バージョン管理・ACID なトランザクション。
 	- [資産](https://www.windmill.dev/docs/core_concepts/assets) —— スクリプトが読み書きする S3 のオブジェクト・リソース・テーブルを、Windmill がどう見つけて追うか。
 	- [dbt](https://www.windmill.dev/docs/getting_started/scripts_quickstart/dbt) —— 既存の dbt プロジェクトを手を加えずに Windmill で動かし、その model を資産のグラフに出す。
 </div>
