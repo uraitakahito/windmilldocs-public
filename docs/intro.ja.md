@@ -33,7 +33,7 @@ Windmill は web IDE とローコードのビルダーによる UI 操作に加�
 
 **効率のよいランタイム** —— [言語を問わず](./getting_started/0_scripts_quickstart/index.mdx)、最小限のオーバーヘッドで、待たずに実行できます。
 
-**依存と入力の自動的な取り回し** —— コードから lockfile と入力仕様を自動生成し、[依存の版](./advanced/6_imports/index.mdx)を揃えたうえで[入力の扱い](./core_concepts/13_json_schema_and_parsing/index.mdx)を単純にします。
+**依存と入力の自動的な取り回し** —— コードから lockfile と入力仕様を自動生成し、[依存のバージョン](./advanced/6_imports/index.mdx)を揃えたうえで[入力の扱い](./core_concepts/13_json_schema_and_parsing/index.mdx)を単純にします。
 
 **動的な web IDE とローコードのビルダー** —— 高度な編集機能と[自動生成される UI](./core_concepts/6_auto_generated_uis/index.mdx) で[スクリプト](./script_editor/index.mdx)を書き、ドラッグ＆ドロップで[フロー](./flows/1_flow_editor.mdx)を組み、React か Svelte で[フルコードのアプリ](./full_code_apps/index.mdx)を作り、あるいはコードをほとんど書かずに[ローコードのアプリ](./apps/0_app_editor/index.mdx)（旧来のもの）を設計できます。
 
@@ -41,7 +41,7 @@ Windmill は web IDE とローコードのビルダーによる UI 操作に加�
 
 **連携と自動化** —— [webhook](./core_concepts/4_webhooks/index.mdx)、[公開 API](https://app.windmill.dev/openapi.html)、[スケジューラ](./core_concepts/1_scheduling/index.mdx)があり、既存の基盤に無理なく収まって、広く自動化に使えます。
 
-**手元での開発** —— [VS Code 拡張](./cli_local_dev/1_vscode-extension/index.mdx)と [CLI](./advanced/3_cli/index.mdx) を使って、慣れた IDE でスクリプトやフローを開発し、[Git 連携](./advanced/11_git_sync/index.mdx)で版管理と配備につなげられます。
+**手元での開発** —— [VS Code 拡張](./cli_local_dev/1_vscode-extension/index.mdx)と [CLI](./advanced/3_cli/index.mdx) を使って、慣れた IDE でスクリプトやフローを開発し、[Git 連携](./advanced/11_git_sync/index.mdx)でバージョン管理と配備につなげられます。
 
 - [中心となる概念](./core_concepts/index.mdx) —— Windmill の中心的な概念を詳しく学ぶ。
 - [エンタープライズ導入](https://www.windmill.dev/docs/enterprise/onboarding) —— 新規のエンタープライズ利用者向けの、初期設定と実践上の要点。

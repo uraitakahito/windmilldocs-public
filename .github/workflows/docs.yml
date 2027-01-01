@@ -33,7 +33,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
-          # **版は .nvmrc 1 か所。** Docusaurus 3.10 は Node 24 でビルドできない
+          # **バージョンは .nvmrc 1 か所。** Docusaurus 3.10 は Node 24 でビルドできない
           # (SSR が require.resolveWeak で落ちる)。詳しくは NODE-VERSION.md。
           node-version-file: .nvmrc
           cache: pnpm

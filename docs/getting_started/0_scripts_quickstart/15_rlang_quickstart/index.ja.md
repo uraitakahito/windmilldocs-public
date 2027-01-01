@@ -44,8 +44,8 @@ slug: '/getting_started/scripts_quickstart/r'
 
 依存関係は Windmill が[自動で管理](/docs/getting_started/scripts_quickstart/r#dependencies-management)します。
 R のスクリプトで `library()` や `require()` を使ってパッケージを読み込むと、
-保存した時点で Windmill がその依存関係を読み取り、CRAN から版を自動で解決します。
-これにより、同じ版のスクリプトは、つねに同じ版の依存関係で実行されます。
+保存した時点で Windmill がその依存関係を読み取り、CRAN からバージョンを自動で解決します。
+これにより、同じバージョンのスクリプトは、つねに同じバージョンの依存関係で実行されます。
 
 Windmill で R で組んだスクリプトの簡単な例を挙げます。
 
@@ -207,7 +207,7 @@ UI はスクリプトの `main` 関数の署名から作られますが、ここ
 
 これで完成です。次は、このスクリプトを使う人の側を見てみましょう。[配備（Deploy）](../../../core_concepts/0_draft_and_deploy/index.mdx)ボタンを押して読み込みます。さきほど定義した入力欄が出ます。
 
-Windmill のスクリプトは[版管理されて](../../../core_concepts/34_versioning/index.mdx#script-versioning)おり、各版はハッシュで一意に識別されます。
+Windmill のスクリプトは[バージョン管理されて](../../../core_concepts/34_versioning/index.mdx#script-versioning)おり、各バージョンはハッシュで一意に識別されます。
 
 入力欄を埋めて「実行（Run）」を押します。実行の様子とログが出ます。すべての実行は左側の[実行履歴](../../../core_concepts/5_monitor_past_and_future_runs/index.mdx)メニューからも見られます。
 
@@ -219,7 +219,7 @@ Windmill のスクリプトは[版管理されて](../../../core_concepts/34_ver
 
 ## 依存の管理
 
-R の依存関係は、スクリプト中の `library()` と `require()` の呼び出しから自動で検出されます。Windmill はパッケージの版を CRAN から解決します。
+R の依存関係は、スクリプト中の `library()` と `require()` の呼び出しから自動で検出されます。Windmill はパッケージのバージョンを CRAN から解決します。
 
 ```r
 library(httr)
@@ -245,7 +245,7 @@ main <- function(data_url = "https://example.com/data.csv") {
 
 Windmill が自動で行うことは次のとおりです。
 - スクリプトを保存したときに `library()` と `require()` の呼び出しを読み取る
-- CRAN から版を解決する（lockfile は 3 日の TTL でキャッシュされます）
+- CRAN からバージョンを解決する（lockfile は 3 日の TTL でキャッシュされます）
 - 共有のキャッシュディレクトリにパッケージを導入する
 - 実行を速くするために依存関係をキャッシュする
 
@@ -281,7 +281,7 @@ R のパッケージ依存は既定でディスクにキャッシュされます
 スクリプトは不変で、配備するたびにハッシュが付きます。上書きされることはなく、パスでスクリプトを指すことは、そのパスに最後に配備されたハッシュを指すことを意味します。
 
 <div className="grid grid-cols-2 gap-6 mb-4">
-	- [版管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、ハッシュで指される親のスクリプトを持ちうる。
+	- [バージョン管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、ハッシュで指される親のスクリプトを持ちうる。
 </div>
 
 各スクリプトには、署名から推論された JSON schema をもとに UI が自動生成されます。それは単体でも調整できますし、[アプリビルダー](../../7_apps_quickstart/index.mdx)で作り込んだ UI に埋め込むこともできます。

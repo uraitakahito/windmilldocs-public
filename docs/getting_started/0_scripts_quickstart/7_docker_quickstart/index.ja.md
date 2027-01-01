@@ -142,7 +142,7 @@ UI はスクリプトの `main` 関数の署名から作られますが、ここ
 
 ![Advanced settings for Bash](../4_bash_quickstart/customize_bash.png.webp)
 
-これで完成です。スクリプトを保存しましょう。Windmill のスクリプトは[版管理されて](../../../core_concepts/34_versioning/index.mdx#script-versioning)おり、各版はハッシュで一意に識別されます。
+これで完成です。スクリプトを保存しましょう。Windmill のスクリプトは[バージョン管理されて](../../../core_concepts/34_versioning/index.mdx#script-versioning)おり、各バージョンはハッシュで一意に識別されます。
 
 <div className="grid grid-cols-2 gap-6 mb-4">
 	- [スクリプトの種類](../../../script_editor/script_kinds.mdx) —— スクリプトを特定の種類に絞ることで、追加の働きを持たせられる。
@@ -180,7 +180,7 @@ UI はスクリプトの `main` 関数の署名から作られますが、ここ
 スクリプトは不変で、配備するたびにハッシュが付きます。上書きされることはなく、パスでスクリプトを指すことは、そのパスに最後に配備されたハッシュを指すことを意味します。
 
 <div className="grid grid-cols-2 gap-6 mb-4">
-	- [版管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、ハッシュで指される親のスクリプトを持ちうる。
+	- [バージョン管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、ハッシュで指される親のスクリプトを持ちうる。
 </div>
 
 各スクリプトには、署名から推論された JSON schema をもとに UI が自動生成されます。それは単体でも調整できますし、[アプリビルダー](../../7_apps_quickstart/index.mdx)で作り込んだ UI に埋め込むこともできます。

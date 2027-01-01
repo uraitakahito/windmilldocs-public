@@ -43,7 +43,7 @@ slug: '/getting_started/scripts_quickstart/ruby'
 
 コードリポジトリに保存すると、この 2 つは `<path>.rb` と `<path>.script.yaml` に分かれて置かれます。
 
-[依存関係](/docs/getting_started/scripts_quickstart/ruby#dependencies-management)は Windmill が自動で扱います。Ruby のスクリプトで `gemfile` ブロック（bundler/inline の書き方に対応しています）を使って gem を指定すると、保存時に Windmill がそれを読み取り、Gemfile.lock を自動で作ります。これにより、同じ版のスクリプトは常に同じ版の依存関係で実行されます。さらに、特定の製品に縛られないよう、lockfile を取り出して Windmill の外で使うこともできます。
+[依存関係](/docs/getting_started/scripts_quickstart/ruby#dependencies-management)は Windmill が自動で扱います。Ruby のスクリプトで `gemfile` ブロック（bundler/inline の書き方に対応しています）を使って gem を指定すると、保存時に Windmill がそれを読み取り、Gemfile.lock を自動で作ります。これにより、同じバージョンのスクリプトは常に同じバージョンの依存関係で実行されます。さらに、特定の製品に縛られないよう、lockfile を取り出して Windmill の外で使うこともできます。
 
 Windmill で Ruby で組んだスクリプトの簡単な例を挙げます。
 
@@ -204,7 +204,7 @@ UI はスクリプトの `main` 関数の署名から作られますが、ここ
 
 これで完成です。次は、このスクリプトを使う人の側を見てみましょう。[配備（Deploy）](../../../core_concepts/0_draft_and_deploy/index.mdx)ボタンを押して読み込みます。さきほど定義した入力欄が出ます。
 
-Windmill のスクリプトは[版管理されて](../../../core_concepts/34_versioning/index.mdx#script-versioning)おり、各版はハッシュで一意に識別されます。
+Windmill のスクリプトは[バージョン管理されて](../../../core_concepts/34_versioning/index.mdx#script-versioning)おり、各バージョンはハッシュで一意に識別されます。
 
 入力欄を埋めて「実行（Run）」を押します。実行の様子とログが出ます。すべての実行は左側の[実行履歴](../../../core_concepts/5_monitor_past_and_future_runs/index.mdx)メニューからも見られます。
 
@@ -298,7 +298,7 @@ Ruby の gem は既定でディスクにキャッシュされます。さらに[
 スクリプトは不変で、配備するたびにハッシュが付きます。上書きされることはなく、パスでスクリプトを指すことは、そのパスに最後に配備されたハッシュを指すことを意味します。
 
 <div className="grid grid-cols-2 gap-6 mb-4">
-	- [版管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、ハッシュで指される親のスクリプトを持ちうる。
+	- [バージョン管理](https://www.windmill.dev/docs/core_concepts/versioning#script-versioning) —— 配備されたスクリプトは、ハッシュで指される親のスクリプトを持ちうる。
 </div>
 
 各スクリプトには、署名から推論された JSON schema をもとに UI が自動生成されます。それは単体でも調整できますし、[アプリビルダー](../../7_apps_quickstart/index.mdx)で作り込んだ UI に埋め込むこともできます。
